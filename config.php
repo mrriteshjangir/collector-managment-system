@@ -1,9 +1,12 @@
 <?php
 
-	$servername = "localhost";
-	$username = "id13625691_usersrc";
-	$password = "Password.143";
-	$db= "id13625691_dbsrc";
+	$servername = getenv('DB_HOST');
+
+	$username = getenv('DB_USER');
+
+	$password = getenv('DB_PASSWORD');
+
+	$db = getenv('DB_NAME');
 	
 	// Create connection
 	$conn = mysqli_connect($servername, $username, $password,$db);
@@ -11,7 +14,8 @@
 	// Check connection
 	if (!$conn) 
 	{
-    		die("Connection failed: " . mysqli_connect_error());
+    		http_response_code(500);
+		exit('Database connection failed.');
 	}
 	
 	session_start();
