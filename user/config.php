@@ -1,19 +1,30 @@
 <?php
 
-	$servername = "localhost";
-	$username = "id13625691_usersrc";
-	$password = "Password.143";
-	$db= "id13625691_dbsrc";
+	$servername = getenv('DB_HOST');
+
+	$username = getenv('DB_USER');
+
+	$password = getenv('DB_PASSWORD');
+
+	$db = getenv('DB_NAME');
 	
-	// Create connection
-	$conn = mysqli_connect($servername, $username, $password,$db);
-	
-	// Check connection
-	if (!$conn) 
-	{
-    		die("Connection failed: " . mysqli_connect_error());
-	}
-	
+// Refuse implicit connection defaults when deployment configuration is missing.
+if ($servername === false || trim($servername) === '' || $username === false || trim($username) === '' || $db === false || trim($db) === '' || $password === false) {
+    http_response_code(500);
+    exit('Database configuration is missing.');
+}
+
+try {
+    $conn = mysqli_connect($servername, $username, $password, $db);
+    if (!$conn || $conn->connect_error) {
+        http_response_code(500);
+        exit('Database connection failed.');
+    }
+} catch (mysqli_sql_exception $error) {
+    http_response_code(500);
+    exit('Database connection failed.');
+}
+
 	session_start();
 	require_once('validate.php');
 	require_once('includes/visitor.php');
