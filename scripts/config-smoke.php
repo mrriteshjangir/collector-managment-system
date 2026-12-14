@@ -7,6 +7,7 @@ $temp = sys_get_temp_dir() . '/cleanup-config-' . bin2hex(random_bytes(8));
 mkdir($temp); mkdir($temp . '/includes');
 copy($source, $temp . '/config.php');
 file_put_contents($temp . '/validate.php', '<?php');
+file_put_contents($temp . '/includes/visitor.php', '<?php');
 file_put_contents($temp . '/env.php', '<?php');
 file_put_contents($temp . '/includes/fetch-location.php', <<<'STUB'
 <?php
